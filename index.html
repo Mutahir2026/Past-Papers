@@ -1,133 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Past Papers</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperVault – NED CS&IT Past Papers Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-
+</head>
 <body>
-    <main>
-        <div id="header">
-            <i class="ri-settings-2-line"></i>
-            <div id="home">
-                Home
-            </div>
-            <div id="middle">
-                <div id="img"> <img src="https://www.neduet.edu.pk/sites/default/files/NED_Logo_JPG.jpg" width="70px"
-                        alt=""></div>
-                <div id="dept">
-                    <h2> Computer Science & Information Technology</h2>
-                    <h3>About Dept</h3>
-                </div>
-            </div>
-             <div id="searchonheader">
-                <p>Past Papers </p>
-             </div>
-            <div id="login">Admin Login</div>
+<header class="header">
+  <a class="brand" href="index.html">Paper<span>Vault</span></a>
+  <nav class="nav"><a class="on" href="index.html">Papers</a><a href="admin-login.html">Admin</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Every past paper, one search away.</h1>
+    <p>Last five years of papers for every CS&amp;IT course. No account needed.</p>
+  </section>
 
-        </div>
-        <div id="fakeheader"></div>
-        <div id="page1">
-            <div id="credit">
-                <p>Powered By Mutahir Mustafa</p>
-            </div>
-            <div id="box">
-                <p>Search Box</p>
-                <i class="ri-arrow-down-line"></i>
-            </div>
-            <div id="searchpp">
-                <div id="searchbycourse" class="ss">
-                    <p>Select Course</p>
-                    <i class="ri-arrow-down-s-line"></i>
-                </div>
-                <div id="searchbyyear" class="ss">
-                    <p>Select Year</p>
-                    <i class="ri-arrow-down-s-line"></i>
-                </div>
-                <div id="search">
-                    <p>Search</p>
-                </div>
-            </div>
-            <div id="opt">
-                <div id="courseopt" class="scrollbar">
-                    
-                       <div class="course">1. PF (CT-172)</div>
-                       <div class="course">2. OOP (CT-260)</div>
-                       <div class="course">3. DSA (CT-314)</div>
-                       <div class="course">4</div>
-                       <div class="course">5</div>
-                       <div class="course">6</div>
-                       <div class="course">7</div>
-                       <div class="course">8</div>
-                       <div class="course">9</div>
-                       <div class="course">10</div>
-                       <div class="course">11</div>
-                       <div class="course">12</div>
-                       <div class="course">13</div>
-                       <div class="course">14</div>
-                       <div class="course">15</div>
-                       <div class="course">16</div>
-                       <div class="course">17</div>
-                        
-                </div>
-                <div id="yearopt" class="scrollbar">
-                    <div class="course">1. PF (CT-172)</div>
-                       <div class="course">2. OOP (CT-260)</div>
-                       <div class="course">3. DSA (CT-314)</div>
-                       <div class="course">4</div>
-                       <div class="course">5</div>
-                       <div class="course">6</div>
-                       <div class="course">7</div>
-                       <div class="course">8</div>
-                       <div class="course">9</div>
-                       <div class="course">10</div>
-                       <div class="course">11</div>
-                       <div class="course">12</div>
-                       <div class="course">13</div>
-                       <div class="course">14</div>
-                       <div class="course">15</div>
-                       <div class="course">16</div>
-                       <div class="course">17</div>
-                </div>
-            </div>
-            <div id="containerofcourses">
-               <div id="line1">
-                 <div id="pf">
-                    PF
-                </div>
-                <div id="itfa">
-                    ITFA
-                </div>
-                <div id="is">
-                    IS
-                </div>
-                <div id="icp">
-                    ICP
-                </div>
-               </div>
-               <div id="line2">
-                <div id="oop">
-                    OOP
-                </div>
-                <div id="icp">
-                    ICP
-                </div>
-                <div id="icp">
-                    ICP
-                </div>
-                <div id="icp">
-                    ICP
-                </div>
-               </div>
-            </div>
-        </div>
-        <div id="page2"></div>
+  <form class="filters" role="search" id="filters">
+    <input type="search" name="q" placeholder="Search by course name or code" aria-label="Search papers">
+    <select name="course" aria-label="Course">
+      <option value="">All courses</option>
+      <!-- Fill with your real course list -->
+      <option>Programming Fundamentals</option><option>Object Oriented Programming</option>
+      <option>Data Structures</option><option>Discrete Mathematics</option><option>Digital Logic Design</option>
+    </select>
+    <select name="year" aria-label="Year">
+      <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+    </select>
+    <button class="btn" type="submit">Search</button>
+  </form>
 
-    </main>
-    <script src="script.js"></script>
+  <div class="results-head"><span>Showing 3 papers</span>
+    <select aria-label="Exam type" style="width:auto"><option>All exam types</option><option>Midterm</option><option>Final</option><option>Quiz</option></select>
+  </div>
+
+  <!-- Repeat one .course block per course; repeat .paper per file. Sample content below -->
+  <section class="course">
+    <h2>Object Oriented Programming</h2>
+    <div class="paper"><span class="year">2025</span><div class="meta">Final exam<small>Added 12 Jan 2026</small></div><span class="tag">PDF</span><a class="btn ghost" href="#" download>Download</a></div>
+    <div class="paper"><span class="year">2025</span><div class="meta">Midterm<small>Added 12 Jan 2026</small></div><span class="tag">PDF</span><a class="btn ghost" href="#" download>Download</a></div>
+    <div class="paper"><span class="year">2024</span><div class="meta">Final exam<small>Added 3 Feb 2025</small></div><span class="tag">PDF</span><a class="btn ghost" href="#" download>Download</a></div>
+  </section>
+
+  <!-- Show this when a search finds nothing -->
+  <div class="empty" hidden>No papers match your search. Try a different course or year.</div>
+
+  <footer class="footer">PaperVault is a student-run archive and is not an official university site.</footer>
+</main>
 </body>
-
 </html>
