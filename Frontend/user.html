@@ -9,17 +9,26 @@
 <link rel="stylesheet" href="user.css">
 </head>
 <body>
-<header class="header">
-  <a class="brand" href="index.html">Paper<span>Vault</span></a>
-  <nav class="nav"><a class="on" href="index.html">Papers</a><a href="admin-login.html">Admin</a></nav>
-</header>
+<aside class="side">
+  <a class="brand" href="user.html">Paper<span>Vault</span></a>
+  <details class="bell" id="bell">
+    <summary><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> Notifications <b id="count">2</b></summary>
+    <!-- Sample items: fill from your database with the newest papers -->
+    <ul>
+      <li>Object Oriented Programming<small>2025 Final exam added</small></li>
+      <li>Object Oriented Programming<small>2025 Midterm added</small></li>
+    </ul>
+  </details>
+  <nav class="nav"><a class="on" href="user.html">Papers</a><a href="#report">Report issue</a><a href="#contact">Contact developer</a><a href="admin-login.html">Admin</a></nav>
+</aside>
 <main class="wrap">
   <section class="hero">
     <h1>Pick a course. Get the paper.</h1>
-    <p>Last five years of papers for every CS&amp;IT course. No account needed.</p>
+    <p>Midterms, finals and quizzes for CS&amp;IT courses, all in one place.</p>
   </section>
 
-  <form class="filters" id="filters">
+
+  <form class="filters" id="filters" method="post" action="/users">
     <select name="course" aria-label="Course">
       <option value="">All courses</option>
       <!-- Fill with your real course list -->
@@ -48,7 +57,23 @@
   <!-- Show this when the selected filters match nothing -->
   <div class="empty" hidden>No papers found for this selection. Try a different course or year.</div>
 
+  <section class="block" id="report">
+    <h2>Report an issue</h2>
+    <p>Wrong paper, broken download or something missing? Tell us.</p>
+    <form id="report-form" method="post" action="/report">
+      <select name="kind" aria-label="Issue type"><option>Wrong paper</option><option>Broken download</option><option>Missing paper</option><option>Other</option></select>
+      <textarea name="details" rows="4" aria-label="Details" placeholder="Course, year and what went wrong" required></textarea>
+      <button class="btn" type="submit">Submit report</button>
+    </form>
+  </section>
+
+  <section class="block" id="contact">
+    <h2>Contact developer</h2>
+    <p>Questions or suggestions? Email <a href="mailto:s.mutahirmustafa@gmail.com">s.mutahirmustafa@gmail.com</a> or connect on <a href="https://www.linkedin.com/in/mutahir-mustafa-95ba342a5/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </section>
+
   <footer class="footer">PaperVault is a student-run archive and is not an official university site.</footer>
 </main>
+
 </body>
 </html>

@@ -10,8 +10,8 @@
 </head>
 <body>
 <header class="header">
-  <a class="brand" href="index.html">Paper<span>Vault</span></a>
-  <nav class="nav"><a href="#add">Add paper</a><a href="#manage">Manage</a><a href="#admins">Admins</a><a href="#settings">Settings</a><a href="#">Log out</a></nav>
+  <a class="brand" href="user.html">Paper<span>Vault</span></a>
+  <nav class="nav"><a href="#add">Add paper</a><a href="#manage">Manage</a><a href="#reports">Reports</a><a href="#admins">Admins</a><a href="#settings">Settings</a><a href="#">Log out</a></nav>
 </header>
 <main class="wrap admin">
   <div class="stats">
@@ -44,6 +44,18 @@
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="card" id="reports">
+    <h2>Reports</h2>
+    <!-- Sample report: repeat one article per report from your database -->
+    <article class="report">
+      <header><strong>Broken download</strong><small>28 Dec 2026</small></header>
+      <details>
+        <summary><span>The OOP 2025 final paper does not open. I tried downloading it on my phone and on my laptop, and both times the file showed an error saying it is damaged. The midterm from the same year works fine, so I think only this file has a problem. Please upload it again before the exams start.</span></summary>
+      </details>
+      <div><button class="btn" type="button">Resolve</button> <button class="btn danger" type="button">Delete</button></div>
+    </article>
   </section>
 
   <section class="card" id="admins">
