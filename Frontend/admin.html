@@ -6,7 +6,7 @@
 <title>Admin – PaperVault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <header class="header">
@@ -31,7 +31,7 @@
 
   <section class="card" id="manage">
     <h2>Manage papers</h2>
-    <div class="filters" style="margin:0 0 12px;grid-template-columns:1fr 1fr">
+    <div class="filters">
       <select aria-label="Course"><option>All courses</option></select>
       <select aria-label="Year"><option>All years</option></select>
     </div>
@@ -40,7 +40,7 @@
         <thead><tr><th>Course</th><th>Year</th><th>Type</th><th>Added</th><th></th></tr></thead>
         <tbody>
           <tr><td>Object Oriented Programming</td><td>2025</td><td>Final</td><td>12 Jan 2026</td>
-            <td><a class="btn ghost" style="padding:6px 12px" href="#">View</a> <button class="btn danger" type="button">Delete</button></td></tr>
+            <td class="actions"><a class="btn ghost" href="#">View</a> <button class="btn danger" type="button">Delete</button></td></tr>
         </tbody>
       </table>
     </div>
@@ -53,16 +53,29 @@
         <thead><tr><th>Username</th><th>Added</th><th></th></tr></thead>
         <tbody>
           <tr><td>your-username (you)</td><td>12 Jan 2026</td><td></td></tr>
-          <tr><td>second-admin</td><td>20 Jan 2026</td><td><button class="btn danger" type="button">Remove</button></td></tr>
+          <tr><td>second-admin</td><td>20 Jan 2026</td><td class="actions"><button class="btn danger" type="button">Remove</button></td></tr>
         </tbody>
       </table>
     </div>
-    <form method="post" action="#" style="margin-top:20px">
-      <h3 style="font-size:1.05rem;margin-bottom:12px">Add a new admin</h3>
+
+    <h3>Pending requests</h3>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th></th></tr></thead>
+        <tbody>
+          <!-- Fill from your database -->
+          <tr><td>Sample request</td><td>student@example.com</td>
+            <td class="actions"><button class="btn" type="button">Approve</button> <button class="btn danger" type="button">Reject</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <form method="post" action="#">
+      <h3>Add a new admin</h3>
       <div class="row">
-        <div class="field"><label for="nu">Username</label><input id="nu" type="text" autocomplete="off" required></div>
-        <div class="field"><label for="npw">Password</label><input id="npw" type="password" autocomplete="new-password" required></div>
-        <div class="field"><label for="ncp">Confirm password</label><input id="ncp" type="password" autocomplete="new-password" required></div>
+        <div class="field"><label for="nu">Username</label><input id="nu" name="username" type="text" autocomplete="off" required></div>
+        <div class="field"><label for="npw">Password</label><input id="npw" name="password" type="password" autocomplete="new-password" required></div>
+        <div class="field"><label for="ncp">Confirm password</label><input id="ncp" name="confirm_password" type="password" autocomplete="new-password" required></div>
       </div>
       <button class="btn" type="submit">Add admin</button>
     </form>
@@ -71,22 +84,22 @@
   <form class="card" id="settings" method="post" action="#">
     <h2>Settings</h2>
     <div class="row">
-      <div class="field"><label for="st">Site name</label><input id="st" type="text" value="PaperVault"></div>
-      <div class="field"><label for="tl">Tagline</label><input id="tl" type="text" value="NED CS&amp;IT Past Papers Archive"></div>
-      <div class="field"><label for="yr">Years to show</label><input id="yr" type="number" value="5" min="1"></div>
+      <div class="field"><label for="st">Site name</label><input id="st" name="site_name" type="text" value="PaperVault"></div>
+      <div class="field"><label for="tl">Tagline</label><input id="tl" name="tagline" type="text" value="NED CS&amp;IT Past Papers Archive"></div>
+      <div class="field"><label for="yr">Years to show</label><input id="yr" name="years" type="number" value="5" min="1"></div>
     </div>
-    <label class="toggle"><span>Allow downloads<small>Off means papers can only be viewed in the browser.</small></span><input type="checkbox" checked></label>
-    <label class="toggle"><span>Show newest year first<small>Controls the order inside each course.</small></span><input type="checkbox" checked></label>
-    <label class="toggle"><span>Maintenance mode<small>Visitors see a "back soon" page.</small></span><input type="checkbox"></label>
-    <button class="btn" type="submit" style="margin-top:20px">Save settings</button>
+    <label class="toggle"><span>Allow downloads<small>Off means papers can only be viewed in the browser.</small></span><input name="downloads" type="checkbox" checked></label>
+    <label class="toggle"><span>Show newest year first<small>Controls the order inside each course.</small></span><input name="newest_first" type="checkbox" checked></label>
+    <label class="toggle"><span>Maintenance mode<small>Visitors see a "back soon" page.</small></span><input name="maintenance" type="checkbox"></label>
+    <button class="btn" type="submit">Save settings</button>
   </form>
 
   <form class="card" id="password" method="post" action="#">
     <h2>Change my password</h2>
     <div class="row">
-      <div class="field"><label for="op">Current password</label><input id="op" type="password" autocomplete="current-password" required></div>
-      <div class="field"><label for="np">New password</label><input id="np" type="password" autocomplete="new-password" required></div>
-      <div class="field"><label for="cp">Confirm new password</label><input id="cp" type="password" autocomplete="new-password" required></div>
+      <div class="field"><label for="op">Current password</label><input id="op" name="current_password" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="np">New password</label><input id="np" name="new_password" type="password" autocomplete="new-password" required></div>
+      <div class="field"><label for="cp">Confirm new password</label><input id="cp" name="confirm_password" type="password" autocomplete="new-password" required></div>
     </div>
     <button class="btn" type="submit">Change password</button>
   </form>
