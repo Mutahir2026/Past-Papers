@@ -15,12 +15,11 @@
 </header>
 <main class="wrap">
   <section class="hero">
-    <h1>Every past paper, one search away.</h1>
+    <h1>Pick a course. Get the paper.</h1>
     <p>Last five years of papers for every CS&amp;IT course. No account needed.</p>
   </section>
 
-  <form class="filters" role="search" id="filters">
-    <input type="search" name="q" placeholder="Search by course name or code" aria-label="Search papers">
+  <form class="filters" id="filters">
     <select name="course" aria-label="Course">
       <option value="">All courses</option>
       <!-- Fill with your real course list -->
@@ -30,12 +29,13 @@
     <select name="year" aria-label="Year">
       <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option>
     </select>
-    <button class="btn" type="submit">Search</button>
+    <select name="type" aria-label="Exam type">
+      <option value="">All exam types</option><option>Midterm</option><option>Final</option><option>Quiz</option>
+    </select>
+    <button class="btn" type="submit">Show papers</button>
   </form>
 
-  <div class="results-head"><span>Showing 3 papers</span>
-    <select aria-label="Exam type" style="width:auto"><option>All exam types</option><option>Midterm</option><option>Final</option><option>Quiz</option></select>
-  </div>
+  <div class="results-head"><span>Showing 3 papers</span></div>
 
   <!-- Repeat one .course block per course; repeat .paper per file. Sample content below -->
   <section class="course">
@@ -45,8 +45,8 @@
     <div class="paper"><span class="year">2024</span><div class="meta">Final exam<small>Added 3 Feb 2025</small></div><span class="tag">PDF</span><a class="btn ghost" href="#" download>Download</a></div>
   </section>
 
-  <!-- Show this when a search finds nothing -->
-  <div class="empty" hidden>No papers match your search. Try a different course or year.</div>
+  <!-- Show this when the selected filters match nothing -->
+  <div class="empty" hidden>No papers found for this selection. Try a different course or year.</div>
 
   <footer class="footer">PaperVault is a student-run archive and is not an official university site.</footer>
 </main>

@@ -11,7 +11,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .hero{padding:72px 0 32px}
 .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;max-width:14ch}
 .hero p{color:var(--muted);margin-top:16px;max-width:52ch;font-size:1.1rem}
-.filters{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:16px 0 28px}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:16px 0 28px}
 input,select,button,textarea{font:inherit;color:var(--text)}
 input[type=text],input[type=search],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:11px 14px;background:var(--ink);border:1px solid var(--line);border-radius:8px}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
@@ -50,5 +50,5 @@ th{color:var(--muted);font-weight:500}
 .toggle input{appearance:none;width:44px;height:24px;flex:none;background:var(--line);border-radius:99px;position:relative;cursor:pointer;transition:background .15s}
 .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--text);transition:transform .15s}
 .toggle input:checked{background:var(--accent-d)}.toggle input:checked::after{transform:translateX(20px)}
-@media(max-width:720px){.filters,.row,.stats{grid-template-columns:1fr}.paper{flex-wrap:wrap}.nav{gap:12px}}
+@media(max-width:720px){.filters,.row,.stats{grid-template-columns:1fr}.paper{flex-wrap:wrap}.nav{gap:10px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
