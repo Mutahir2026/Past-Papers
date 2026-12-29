@@ -55,14 +55,15 @@
   </section>
 
   <!-- Show this when the selected filters match nothing -->
-  <div class="empty" hidden>No papers found for this selection. Try a different course or year.</div>
+  <div class="empty" >No papers found for this selection. Try a different course or year.</div>
 
   <section class="block" id="report">
     <h2>Report an issue</h2>
     <p>Wrong paper, broken download or something missing? Tell us.</p>
     <form id="report-form" method="post" action="/report">
       <select name="kind" aria-label="Issue type"><option>Wrong paper</option><option>Broken download</option><option>Missing paper</option><option>Other</option></select>
-      <textarea name="details" rows="4" aria-label="Details" placeholder="Course, year and what went wrong" required></textarea>
+      <input type="email" name="email" aria-label="Your email" placeholder="Your email" autocomplete="email" maxlength="254" required>
+      <textarea name="details" maxlength="1000" rows="4" aria-label="Details" placeholder="Course, year and what went wrong" required></textarea>
       <button class="btn" type="submit">Submit report</button>
     </form>
   </section>
@@ -74,6 +75,11 @@
 
   <footer class="footer">PaperVault is a student-run archive and is not an official university site.</footer>
 </main>
-
+<!-- <script>
+  document.getElementById('bell').addEventListener('toggle', e => {
+    if (e.target.open) document.getElementById('count').hidden = true;
+  });
+</script> -->
+<script src="user.js"></script>
 </body>
 </html>

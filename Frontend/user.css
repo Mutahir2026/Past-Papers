@@ -68,3 +68,4 @@ textarea{width:100%;padding:11px 12px;font:inherit;color:var(--text);background:
 .bell li{padding:10px 12px;font-size:.9rem}
 .bell li+li{border-top:1px solid var(--line)}
 .bell small{display:block;color:var(--muted)}
+#report-form input{width:100%;padding:11px 12px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
