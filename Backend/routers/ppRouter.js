@@ -13,16 +13,17 @@ router.post("/users",async(req,res,next)=>{
   console.log(req.body)
   const {course,year,type}=req.body;
   if (!course || !year ||!type) {
-    return res.send("Kindly! Select all the fields")
+    return res.status(400).send("Kindly! Select all the fields")
   }
 try
 {
   const rows=await db.SearchPapers(course,year,type);
-  return rows;
+  res.json(rows);
 }
 catch(err)
 {
-  console.log(error);
+  console.log(err);
+  return res.status(500).send("DB issues");
 } 
 })
 

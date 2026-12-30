@@ -1,8 +1,37 @@
-async function GetResponse() {
-let rows=await fetch("/users");
-if (rows==="Kindly! Select all the fields") 
-{
-  let course =documen(".course")
-  course.nodeValue=rows
-}
-}
+const form = document.querySelector('#filters');
+const results = document.querySelector('#results');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const res = await fetch('/users', {
+    method: 'POST',
+    body: new URLSearchParams(new FormData(form))
+  });
+
+  if (!res.ok) {
+    results.textContent = await res.text();
+    return;
+  }
+
+  const papers = await res.json();
+
+  if (papers.length === 0) {
+    results.textContent = 'No papers found';
+    return;
+  }
+
+  results.innerHTML = '';
+
+  for (const paper of papers) {
+    const p = document.createElement('p');
+    p.textContent = `${paper.course} ${paper.year} ${paper.type} `;
+
+    const link = document.createElement('a');
+    link.href = paper.link;
+    link.textContent = 'Download';
+
+    p.append(link);
+    results.append(p);
+  }
+});
