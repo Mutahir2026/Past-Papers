@@ -35,3 +35,20 @@ form.addEventListener('submit', async (event) => {
     results.append(p);
   }
 });
+let reportSection=document.querySelector("#report")
+let reportForm=document.querySelector("#report-form")
+reportForm.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  let res=await fetch("/report",{
+    method: "POST",
+    body: new URLSearchParams(new FormData(reportForm))
+  })
+  if (!res.ok)
+  {
+     reportSection.textContent=await res.text();
+  }
+  else
+  {
+  reportSection.textContent="Report Submitted";
+  }
+})

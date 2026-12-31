@@ -1,17 +1,24 @@
 const path=require('path')
 const express=require('express')
+const db=require('../model/def')
 const app=express()
 const router=express.Router()
 router.get("/",(req,res,next)=>{
   res.sendFile(path.join(__dirname,"../","../","Frontend","user.html"))
 
 })
-router.post("/report",(req,res,next)=>{
+router.post("/report",async (req,res,next)=>{
   console.log(req.body)
-  res.sendFile(path.join(__dirname,"../","../","Frontend","user.html"))
-  // first body will go to database to fetch searched paper then
-  //we will display the searched paper in the user.html using ejs
-  //we use the select so the displayed name will be exactly the same as it in db
+  let {title,email,text}=req.body;
+  try
+  {
+   db.InsertReports(title,email,text);
+  }
+  catch(err)
+  {
+    res.status(500).send("DB issues")
+  }
+  res.status(200).send("ALL Good");
 })
 
 module.exports=router

@@ -26,5 +26,4 @@ catch(err)
   return res.status(500).send("DB issues");
 } 
 })
-
 module.exports=router
